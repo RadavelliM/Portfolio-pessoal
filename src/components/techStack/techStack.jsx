@@ -79,7 +79,7 @@ export default function TechStack() {
                 >
                     <ReactTyped
                         strings={[
-                            "Habilidades e Tecnologias",
+                            "Habilidades Tecnológicas",
                             "Hard Skills",
                             "Stack Técnica",
                             "Competências funcionais"

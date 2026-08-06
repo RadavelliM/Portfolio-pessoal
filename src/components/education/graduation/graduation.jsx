@@ -32,6 +32,12 @@ const graduationInfos = [
         img: <AiFillCalendar className={styles.graduationIcon} />,
         title: "Previsão de conclusão: ",
         txt: "2029"
+    },
+
+    {
+        img: <AiFillCalendar className={styles.graduationIcon} />,
+        title: "Semestre atual: ",
+        txt: "4°"
     }
 ];
 

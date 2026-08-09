@@ -16,17 +16,17 @@ const techSections = [
             {
                 title: "Frontend",
                 icon: LuCode,
-                techs: ["JavaScript", "React", "CSS3"]
+                techs: ["JavaScript", "TypeScript", "React", "CSS3"]
             },
             {
                 title: "Backend",
                 icon: LuComputer,
-                techs: ["Node.js", "Python", "REST APIs"]
+                techs: ["Node.js", "Python", "Java", "REST APIs"]
             },
             {
                 title: "Bancos de Dados",
                 icon: FaDatabase,
-                techs: ["SQL Server", "MariaDB", "MongoDB"]
+                techs: ["SQL Server", "MariaDB", "MySQL", "MongoDB"]
             }
         ]
     },
@@ -36,17 +36,17 @@ const techSections = [
             {
                 title: "Ferramentas",
                 icon: FaTools,
-                techs: ["VS Code", "Insomnia / Postman", "Linux"]
+                techs: ["VS Code", "Insomnia", "Postman", "Linux"]
             },
             {
                 title: "Plataformas",
                 icon: FaServer,
-                techs: ["GitHub", "Google Cloud (GCP)", "Netlify"]
+                techs: ["GitHub", "Google Cloud (GCP)", "Netlify", "Figma"]
             },
             {
                 title: "Deploy",
                 icon: LuSettings,
-                techs: ["Git", "Docker", "NGINX"]
+                techs: ["Git", "Docker", "NGINX", "PM2"]
             }
         ]
     }

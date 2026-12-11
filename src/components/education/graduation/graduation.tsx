@@ -37,7 +37,7 @@ const graduationInfos = [
     {
         img: <AiFillCalendar className={styles.graduationIcon} />,
         title: "Semestre atual: ",
-        txt: "4°"
+        txt: "5°"
     }
 ];
 

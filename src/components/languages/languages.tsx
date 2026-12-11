@@ -9,7 +9,7 @@ import styles from "./languages.module.css";
 
 const languages = [
     { language: "Português", level: "Nativo" },
-    { language: "Inglês", level: "Avançado" },
+    { language: "Inglês", level: "Fluente" },
     { language: "Francês", level: "Intermediário" }
 ];
 

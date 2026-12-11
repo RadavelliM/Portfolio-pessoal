@@ -32,9 +32,9 @@ export default function Actions({
     const iteration = isNav ? navbarItems : navItems;
 
     return isNotFound ? (
-        <Div isNav={isNav}>
+        <Div isNav={isNav} className="navActions">
             {" "}
-            <Link className="navActions" to="/">
+            <Link to="/" className="linkTo">
                 Página inicial
             </Link>{" "}
         </Div>

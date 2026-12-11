@@ -61,7 +61,7 @@ export default function NavMenu({ isNotFound = false }: NavbarProps) {
 
                             <div className={styles.menuLinks}>
                                 {isNotFound ? (
-                                    <Link className="navActions" to="/">
+                                    <Link className="linkTo" to="/">
                                         Página inicial
                                     </Link>
                                 ) : (

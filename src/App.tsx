@@ -9,9 +9,9 @@ const Loader = React.lazy(() => import("./ui/loader/loader"));
 export default function App() {
     useEffect(() => {
         const handleDisableDragImg = () => {
-            const getImages = document
+            document
                 .querySelectorAll("img")
-                .forEach((imag) => imag.setAttribute("draggable", "false"));
+                .forEach((image) => image.setAttribute("draggable", "false"));
         };
         handleDisableDragImg();
 

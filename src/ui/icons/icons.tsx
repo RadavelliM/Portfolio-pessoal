@@ -27,7 +27,11 @@ const socialData = [
     }
 ];
 
-export default function Icons({ isFooter }) {
+export default function Icons({
+    isFooter = false
+}: {
+    isFooter?: boolean;
+}) {
     const containerClass = isFooter ? "iconsFooter" : "icons";
 
     return isFooter ? (

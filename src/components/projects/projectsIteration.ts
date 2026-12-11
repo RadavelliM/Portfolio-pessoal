@@ -2,7 +2,15 @@ import restauranteFlask from "../../assets/restaurante_flask.png";
 import gerenciamentoClientes from "../../assets/gerenciamentoClientes.png";
 import apiRest from "../../assets/api_rest.png";
 
-const projectsIteration = [
+type Project = {
+    nome: string;
+    img: string;
+    texto: string;
+    link: string;
+    stack: string[];
+};
+
+const projectsIteration: Project[] = [
     {
         nome: "API REST - Universidade",
         img: apiRest,

@@ -11,7 +11,7 @@
 
 * React
 * Vite
-* JavaScript
+* TypeScript
 * React Router para tratamento de paginas 404
 * Styled-components
 * CSS Modules

@@ -1,8 +1,9 @@
 import { useEffect, useRef } from "react";
+import type { HTMLAttributes } from "react";
 import { useNavigate } from "react-router-dom";
 import { Renderer, Program, Mesh, Color, Triangle } from "ogl";
 import "./galaxy.css";
-import MainContent from "../../components/heroSection/content/mainContent";
+import type { Renderer as OglRenderer } from "ogl";
 
 const vertexShader = `
 attribute vec2 uv;
@@ -172,6 +173,25 @@ void main() {
 }
 `;
 
+type GalaxyProps = HTMLAttributes<HTMLDivElement> & {
+    focal?: [number, number];
+    rotation?: [number, number];
+    starSpeed?: number;
+    density?: number;
+    hueShift?: number;
+    disableAnimation?: boolean;
+    speed?: number;
+    mouseInteraction?: boolean;
+    glowIntensity?: number;
+    saturation?: number;
+    mouseRepulsion?: boolean;
+    repulsionStrength?: number;
+    twinkleIntensity?: number;
+    rotationSpeed?: number;
+    autoCenterRepulsion?: number;
+    transparent?: boolean;
+};
+
 export default function Galaxy({
     focal = [0.5, 0.5],
     rotation = [1.0, 0.0],
@@ -190,8 +210,8 @@ export default function Galaxy({
     autoCenterRepulsion = 0,
     transparent = true,
     ...rest
-}) {
-    const ctnDom = useRef(null);
+}: GalaxyProps) {
+    const ctnDom = useRef<HTMLDivElement>(null);
     const targetMousePos = useRef({ x: 0.5, y: 0.5 });
     const smoothMousePos = useRef({ x: 0.5, y: 0.5 });
     const targetMouseActive = useRef(0.0);
@@ -202,13 +222,13 @@ export default function Galaxy({
         if (!ctnDom.current) return;
         const ctn = ctnDom.current;
 
-        let renderer;
+        let renderer: OglRenderer;
         try {
             renderer = new Renderer({
                 alpha: transparent,
                 premultipliedAlpha: false
             });
-        } catch (e) {
+        } catch {
             return;
         }
         const gl = renderer.gl;
@@ -221,46 +241,7 @@ export default function Galaxy({
             gl.clearColor(0, 0, 0, 1);
         }
 
-        let program;
-
-        function resize() {
-            const dpr = Math.min(window.devicePixelRatio, 1);
-
-            const width = ctn.offsetWidth;
-            const height = ctn.offsetHeight;
-
-            renderer.setSize(width * dpr, height * dpr);
-
-            gl.canvas.style.width = `${width}px`;
-            gl.canvas.style.height = `${height}px`;
-
-            if (program) {
-                program.uniforms.uResolution.value = new Color(
-                    gl.canvas.width,
-                    gl.canvas.height,
-                    gl.canvas.width / gl.canvas.height
-                );
-            }
-        }
-        resize();
-
-        function watchZoom() {
-            const dpr = window.devicePixelRatio;
-
-            const mqString = `(resolution: ${dpr}dppx)`;
-            const media = window.matchMedia(mqString);
-
-            const handleChange = () => {
-                resize();
-                watchZoom();
-            };
-
-            media.addEventListener("change", handleChange, { once: true });
-        }
-        watchZoom();
-
-        const geometry = new Triangle(gl);
-        program = new Program(gl, {
+        const program = new Program(gl, {
             vertex: vertexShader,
             fragment: fragmentShader,
             uniforms: {
@@ -296,8 +277,44 @@ export default function Galaxy({
             }
         });
 
+        function resize() {
+            const dpr = Math.min(window.devicePixelRatio, 1);
+
+            const width = ctn.offsetWidth;
+            const height = ctn.offsetHeight;
+
+            renderer.setSize(width * dpr, height * dpr);
+
+            gl.canvas.style.width = `${width}px`;
+            gl.canvas.style.height = `${height}px`;
+
+            program.uniforms.uResolution.value = new Color(
+                gl.canvas.width,
+                gl.canvas.height,
+                gl.canvas.width / gl.canvas.height
+            );
+        }
+        function watchZoom() {
+            const dpr = window.devicePixelRatio;
+
+            const mqString = `(resolution: ${dpr}dppx)`;
+            const media = window.matchMedia(mqString);
+
+            const handleChange = () => {
+                resize();
+                watchZoom();
+            };
+
+            media.addEventListener("change", handleChange, { once: true });
+        }
+
+        resize();
+        watchZoom();
+
+        const geometry = new Triangle(gl);
+
         const mesh = new Mesh(gl, { geometry, program });
-        let animateId;
+        let animateId: number;
 
         let isVisible = true;
 
@@ -307,7 +324,7 @@ export default function Galaxy({
 
         observer.observe(ctn);
 
-        function update(t) {
+        function update(t: number) {
             animateId = requestAnimationFrame(update);
 
             if (!isVisible) return;
@@ -340,7 +357,7 @@ export default function Galaxy({
         animateId = requestAnimationFrame(update);
         ctn.appendChild(gl.canvas);
 
-        function handleMouseMove(e) {
+        function handleMouseMove(e: MouseEvent) {
             const rect = ctn.getBoundingClientRect();
             const x = (e.clientX - rect.left) / rect.width;
             const y = 1.0 - (e.clientY - rect.top) / rect.height;

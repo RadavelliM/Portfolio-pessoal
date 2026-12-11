@@ -1,4 +1,3 @@
-import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 
 import { ReactTyped } from "react-typed";
@@ -8,8 +7,6 @@ import Galaxy from "../../../ui/galaxy/galaxy";
 import "./mainContent.css";
 
 export default function MainContent() {
-    const [index, setIndex] = useState(0);
-
     return (
         <div className="mainContent">
             <Galaxy

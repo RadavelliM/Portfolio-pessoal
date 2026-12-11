@@ -7,7 +7,15 @@ import { motion } from "framer-motion";
 
 import { FiArrowLeft, FiArrowRight, FiGithub } from "react-icons/fi";
 
-function ProjectsCard({ nome, img, link, texto, stack }) {
+type Project = {
+    nome: string;
+    img: string;
+    link: string;
+    texto: string;
+    stack: string[];
+};
+
+function ProjectsCard({ nome, img, link, texto, stack }: Project) {
     return (
         <motion.div
             className={styles.cardContainer}
@@ -40,7 +48,9 @@ function ProjectsCard({ nome, img, link, texto, stack }) {
 
             <div className={styles.projectStack}>
                 {stack.map((info, index) => (
-                    <div className={styles.stackItem}>{info}</div>
+                    <div className={styles.stackItem} key={index}>
+                        {info}
+                    </div>
                 ))}
             </div>
         </motion.div>
@@ -48,12 +58,16 @@ function ProjectsCard({ nome, img, link, texto, stack }) {
 }
 
 export default function Projects() {
-    let [current, setCurrent] = useState(0);
-
-    if (current === projectsIteration.length) setCurrent((current = 0));
-    if (current < 0) setCurrent((current = projectsIteration.length - 1));
+    const [current, setCurrent] = useState(0);
 
     const project = projectsIteration[current];
+    const changeProject = (direction: number) => {
+        setCurrent(
+            (index) =>
+                (index + direction + projectsIteration.length) %
+                projectsIteration.length
+        );
+    };
 
     return (
         <div className="projects" id="projects">
@@ -80,13 +94,13 @@ export default function Projects() {
                 <FiArrowLeft
                     className={styles.projectsArrow}
                     onClick={() => {
-                        setCurrent(current - 1);
+                        changeProject(-1);
                     }}
                 />
                 <FiArrowRight
                     className={styles.projectsArrow}
                     onClick={() => {
-                        setCurrent(current + 1);
+                        changeProject(1);
                     }}
                 />
             </motion.div>

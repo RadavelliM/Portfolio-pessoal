@@ -3,7 +3,7 @@ import { FiDownload } from "react-icons/fi";
 import { motion } from "framer-motion";
 import "./download.css";
 
-export default function DownloadButton({ isAbout }) {
+export default function DownloadButton({ isAbout }: { isAbout: boolean }) {
     const config = {
         className: isAbout ? "download" : "downloadAbout",
         buttonClass: isAbout ? "downloadBtn" : "downloadBtnAbout",

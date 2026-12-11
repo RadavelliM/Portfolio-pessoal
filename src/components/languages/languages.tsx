@@ -13,7 +13,13 @@ const languages = [
     { language: "Francês", level: "Intermediário" }
 ];
 
-function LanguageCard({ language, level }) {
+function LanguageCard({
+    language,
+    level
+}: {
+    language: string;
+    level: string;
+}) {
     return (
         <motion.div
             className={styles.language}

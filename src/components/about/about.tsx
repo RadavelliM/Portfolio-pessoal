@@ -1,5 +1,3 @@
-import React, { JSX } from "react";
-
 import { LuMapPin } from "react-icons/lu";
 import { motion } from "framer-motion";
 
@@ -14,7 +12,7 @@ const textsAboutMe = [
     "No momento, concentro meus esforços na criação de projetos práticos que reforçam minha base técnica e ampliam minha experiência com diferentes tecnologias."
 ];
 
-function TextsCard({ text }) {
+function TextsCard({ text }: { text: string }) {
     return (
         <motion.div
             initial={{ opacity: 0 }}

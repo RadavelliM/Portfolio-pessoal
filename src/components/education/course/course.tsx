@@ -25,6 +25,15 @@ const coursesInfo = [
     }
 ];
 
+type CourseInfo = {
+    name: string;
+    platform: string;
+    description: string;
+    situation?: string;
+    link?: string;
+    certificate?: string;
+};
+
 function CoursesCard({
     name,
     platform,
@@ -32,7 +41,7 @@ function CoursesCard({
     situation,
     link,
     certificate
-}) {
+}: CourseInfo) {
     const iconClass = styles.graduationIcon;
 
     return (

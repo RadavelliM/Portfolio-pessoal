@@ -1,5 +1,3 @@
-import React, { useState, useEffect } from "react";
-
 import "./heroSection.css";
 
 //  componentes da nav

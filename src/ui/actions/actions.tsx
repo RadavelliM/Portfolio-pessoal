@@ -13,7 +13,13 @@ const navItems = [
     { label: "Contato", href: "#contact" }
 ];
 
-export default function Actions({ isNav, isNotFound }) {
+export default function Actions({
+    isNav = false,
+    isNotFound = false
+}: {
+    isNav?: boolean;
+    isNotFound?: boolean;
+}) {
     return isNotFound ? (
         <Div isNav={isNav}>
             {" "}

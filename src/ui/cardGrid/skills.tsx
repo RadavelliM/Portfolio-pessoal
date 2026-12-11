@@ -1,13 +1,25 @@
-import { useRef, useEffect, useCallback, useState } from "react";
+import { useRef, useEffect, useCallback } from "react";
+import type {
+    CSSProperties,
+    ReactNode,
+    RefObject
+} from "react";
 import { gsap } from "gsap";
 import "./skills.css";
 
 const DEFAULT_PARTICLE_COUNT = 12;
 const DEFAULT_SPOTLIGHT_RADIUS = 600;
 const DEFAULT_GLOW_COLOR = "132, 0, 255";
-const MOBILE_BREAKPOINT = 768;
+type CSSVariables = CSSProperties & Record<`--${string}`, string | number>;
 
-const cardData = [
+type CardInfo = {
+    color: string;
+    description: string;
+    label: string;
+    title?: string;
+};
+
+const cardData: CardInfo[] = [
     {
         color: "#060010",
         description: `
@@ -52,7 +64,11 @@ const cardData = [
     }
 ];
 
-const createParticleElement = (x, y, color = DEFAULT_GLOW_COLOR) => {
+const createParticleElement = (
+    x: number,
+    y: number,
+    color = DEFAULT_GLOW_COLOR
+): HTMLDivElement => {
     const el = document.createElement("div");
     el.className = "particle";
     el.style.cssText = `
@@ -70,12 +86,18 @@ const createParticleElement = (x, y, color = DEFAULT_GLOW_COLOR) => {
     return el;
 };
 
-const calculateSpotlightValues = (radius) => ({
+const calculateSpotlightValues = (radius: number) => ({
     proximity: radius * 0.5,
     fadeDistance: radius * 0.75
 });
 
-const updateCardGlowProperties = (card, mouseX, mouseY, glow, radius) => {
+const updateCardGlowProperties = (
+    card: HTMLElement,
+    mouseX: number,
+    mouseY: number,
+    glow: number,
+    radius: number
+) => {
     const rect = card.getBoundingClientRect();
     const relativeX = ((mouseX - rect.left) / rect.width) * 100;
     const relativeY = ((mouseY - rect.top) / rect.height) * 100;
@@ -84,6 +106,18 @@ const updateCardGlowProperties = (card, mouseX, mouseY, glow, radius) => {
     card.style.setProperty("--glow-y", `${relativeY}%`);
     card.style.setProperty("--glow-intensity", glow.toString());
     card.style.setProperty("--glow-radius", `${radius}px`);
+};
+
+type ParticleCardProps = {
+    children: ReactNode;
+    className?: string;
+    disableAnimations?: boolean;
+    style?: CSSVariables;
+    particleCount?: number;
+    glowColor?: string;
+    enableTilt?: boolean;
+    clickEffect?: boolean;
+    enableMagnetism?: boolean;
 };
 
 const ParticleCard = ({
@@ -96,14 +130,14 @@ const ParticleCard = ({
     enableTilt = true,
     clickEffect = false,
     enableMagnetism = false
-}) => {
-    const cardRef = useRef(null);
-    const particlesRef = useRef([]);
-    const timeoutsRef = useRef([]);
+}: ParticleCardProps) => {
+    const cardRef = useRef<HTMLDivElement>(null);
+    const particlesRef = useRef<HTMLDivElement[]>([]);
+    const timeoutsRef = useRef<ReturnType<typeof setTimeout>[]>([]);
     const isHoveredRef = useRef(false);
-    const memoizedParticles = useRef([]);
+    const memoizedParticles = useRef<HTMLDivElement[]>([]);
     const particlesInitialized = useRef(false);
-    const magnetismAnimationRef = useRef(null);
+    const magnetismAnimationRef = useRef<gsap.core.Tween | null>(null);
 
     const initializeParticles = useCallback(() => {
         if (particlesInitialized.current || !cardRef.current) return;
@@ -149,7 +183,7 @@ const ParticleCard = ({
             const timeoutId = setTimeout(() => {
                 if (!isHoveredRef.current || !cardRef.current) return;
 
-                const clone = particle.cloneNode(true);
+                const clone = particle.cloneNode(true) as HTMLDivElement;
                 cardRef.current.appendChild(clone);
                 particlesRef.current.push(clone);
 
@@ -230,7 +264,7 @@ const ParticleCard = ({
             }
         };
 
-        const handleMouseMove = (e) => {
+        const handleMouseMove = (e: MouseEvent) => {
             if (!enableTilt && !enableMagnetism) return;
 
             const rect = element.getBoundingClientRect();
@@ -265,7 +299,7 @@ const ParticleCard = ({
             }
         };
 
-        const handleClick = (e) => {
+        const handleClick = (e: MouseEvent) => {
             if (!clickEffect) return;
 
             const rect = element.getBoundingClientRect();
@@ -344,14 +378,22 @@ const ParticleCard = ({
     );
 };
 
+type GlobalSpotlightProps = {
+    gridRef: RefObject<HTMLDivElement | null>;
+    disableAnimations?: boolean;
+    enabled?: boolean;
+    spotlightRadius?: number;
+    glowColor?: string;
+};
+
 const GlobalSpotlight = ({
     gridRef,
     disableAnimations = false,
     enabled = true,
     spotlightRadius = DEFAULT_SPOTLIGHT_RADIUS,
     glowColor = DEFAULT_GLOW_COLOR
-}) => {
-    const spotlightRef = useRef(null);
+}: GlobalSpotlightProps) => {
+    const spotlightRef = useRef<HTMLDivElement | null>(null);
     const isInsideSection = useRef(false);
 
     useEffect(() => {
@@ -381,7 +423,7 @@ const GlobalSpotlight = ({
         document.body.appendChild(spotlight);
         spotlightRef.current = spotlight;
 
-        const handleMouseMove = (e) => {
+        const handleMouseMove = (e: MouseEvent) => {
             if (!spotlightRef.current || !gridRef.current) return;
 
             const section = gridRef.current.closest(".bento-section");
@@ -394,7 +436,10 @@ const GlobalSpotlight = ({
                 e.clientY <= rect.bottom;
 
             isInsideSection.current = mouseInside || false;
-            const cards = gridRef.current.querySelectorAll(".magic-bento-card");
+            const cards =
+                gridRef.current.querySelectorAll<HTMLElement>(
+                    ".magic-bento-card"
+                );
 
             if (!mouseInside) {
                 gsap.to(spotlightRef.current, {
@@ -468,7 +513,7 @@ const GlobalSpotlight = ({
         const handleMouseLeave = () => {
             isInsideSection.current = false;
             gridRef.current
-                ?.querySelectorAll(".magic-bento-card")
+                ?.querySelectorAll<HTMLElement>(".magic-bento-card")
                 .forEach((card) => {
                     card.style.setProperty("--glow-intensity", "0");
                 });
@@ -494,11 +539,31 @@ const GlobalSpotlight = ({
     return null;
 };
 
-const BentoCardGrid = ({ children, gridRef }) => (
+const BentoCardGrid = ({
+    children,
+    gridRef
+}: {
+    children: ReactNode;
+    gridRef: RefObject<HTMLDivElement | null>;
+}) => (
     <div className="card-grid bento-section" ref={gridRef}>
         {children}
     </div>
 );
+
+type SkillsProps = {
+    textAutoHide?: boolean;
+    enableStars?: boolean;
+    enableSpotlight?: boolean;
+    enableBorderGlow?: boolean;
+    disableAnimations?: boolean;
+    spotlightRadius?: number;
+    particleCount?: number;
+    enableTilt?: boolean;
+    glowColor?: string;
+    clickEffect?: boolean;
+    enableMagnetism?: boolean;
+};
 
 const Skills = ({
     textAutoHide = true,
@@ -512,8 +577,8 @@ const Skills = ({
     glowColor = DEFAULT_GLOW_COLOR,
     clickEffect = true,
     enableMagnetism = true
-}) => {
-    const gridRef = useRef(null);
+}: SkillsProps) => {
+    const gridRef = useRef<HTMLDivElement>(null);
     const shouldDisableAnimations = disableAnimations;
 
     return (
@@ -531,12 +596,13 @@ const Skills = ({
             <BentoCardGrid gridRef={gridRef}>
                 {cardData.map((card, index) => {
                     const baseClassName = `magic-bento-card ${textAutoHide ? "magic-bento-card--text-autohide" : ""} ${enableBorderGlow ? "magic-bento-card--border-glow" : ""}`;
+                    const cardStyle: CSSVariables = {
+                        backgroundColor: card.color,
+                        "--glow-color": glowColor
+                    };
                     const cardProps = {
                         className: baseClassName,
-                        style: {
-                            backgroundColor: card.color,
-                            "--glow-color": glowColor
-                        }
+                        style: cardStyle
                     };
 
                     if (enableStars) {
@@ -572,7 +638,7 @@ const Skills = ({
                             ref={(el) => {
                                 if (!el) return;
 
-                                const handleMouseMove = (e) => {
+                                const handleMouseMove = (e: MouseEvent) => {
                                     if (shouldDisableAnimations) return;
 
                                     const rect = el.getBoundingClientRect();
@@ -629,7 +695,7 @@ const Skills = ({
                                     }
                                 };
 
-                                const handleClick = (e) => {
+                                const handleClick = (e: MouseEvent) => {
                                     if (!clickEffect || shouldDisableAnimations)
                                         return;
 

@@ -5,11 +5,15 @@ import { ReactTyped } from "react-typed";
 
 import { LuCode, LuComputer, LuSettings } from "react-icons/lu";
 import { FaServer, FaDatabase, FaTools } from "react-icons/fa";
+import type { IconType } from "react-icons";
 import BorderGlow from "../../ui/borderGlow/hoverComponent";
 
 import "./techStack.css";
 
-const techSections = [
+const techSections: {
+    title: string;
+    items: { title: string; icon: IconType; techs: string[] }[];
+}[] = [
     {
         title: "Desenvolvimento de Aplicações",
         items: [
@@ -52,7 +56,15 @@ const techSections = [
     }
 ];
 
-function TechCard({ title, icon: Icon, techs }) {
+function TechCard({
+    title,
+    icon: Icon,
+    techs
+}: {
+    title: string;
+    icon: IconType;
+    techs: string[];
+}) {
     return (
         <div className="skilltech">
             <div className="techHeader">

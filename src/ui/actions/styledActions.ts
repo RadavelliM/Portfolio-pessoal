@@ -1,6 +1,6 @@
 import styled from "styled-components";
 
-const Div = styled.div`
+const Div = styled.div<{ isNav?: boolean }>`
     a {
         margin-right: ${(props) => (props.isNav ? "30px" : "15px")};
         margin-left: ${(props) => (props.isNav ? "0px" : "15px")};

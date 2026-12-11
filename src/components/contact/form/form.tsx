@@ -1,4 +1,4 @@
-import React from "react";
+import type { FormEvent } from "react";
 
 import { motion } from "framer-motion";
 import { LuSend } from "react-icons/lu";
@@ -8,14 +8,21 @@ import "react-toastify/dist/ReactToastify.css";
 
 import styles from "./form.module.css";
 
-const formFields = [
+type FormFieldProps = {
+    type: "text" | "email" | "textarea";
+    name: string;
+    id: string;
+    label: string;
+};
+
+const formFields: FormFieldProps[] = [
     { type: "text", name: "name", id: "name", label: "Nome" },
     { type: "email", name: "email", id: "email", label: "Email" },
     { type: "text", name: "subject", id: "subject", label: "Assunto" },
     { type: "textarea", name: "content", id: "content", label: "Conteúdo" }
 ];
 
-function FormField({ type, name, id, label }) {
+function FormField({ type, name, id, label }: FormFieldProps) {
     return (
         <div className={styles.formInput}>
             {type !== "textarea" ? (
@@ -44,19 +51,19 @@ function FormField({ type, name, id, label }) {
     );
 }
 
-const encode = (data) => {
-    return Object.keys(data)
+const encode = (data: Record<string, FormDataEntryValue | null>) => {
+    return Object.entries(data)
         .map(
-            (key) =>
-                encodeURIComponent(key) + "=" + encodeURIComponent(data[key])
+            ([key, value]) =>
+                encodeURIComponent(key) + "=" + encodeURIComponent(String(value))
         )
         .join("&");
 };
 
 export default function Form() {
-    const handleSubmit = (e) => {
+    const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        const form = e.target;
+        const form = e.currentTarget;
         const formData = new FormData(form);
         const data = Object.fromEntries(formData);
 

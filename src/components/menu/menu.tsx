@@ -16,7 +16,11 @@ const navItems = [
     { label: "Contato", href: "#contact" }
 ];
 
-export default function NavMenu({ isNotFound }) {
+export default function NavMenu({
+    isNotFound = false
+}: {
+    isNotFound?: boolean;
+}) {
     const [open, setOpen] = useState(false);
 
     return (

@@ -1,5 +1,3 @@
-import React, { useEffect } from "react";
-
 import "./notFound404.css";
 
 export default function NotFoundContent() {

@@ -1,7 +1,30 @@
 import { useRef, useCallback, useEffect, useState } from "react";
+import type {
+    CSSProperties,
+    HTMLAttributes,
+    PointerEvent as ReactPointerEvent,
+    ReactNode
+} from "react";
 import "./BorderGlow.css";
 
-function parseHSL(hslStr) {
+type CSSVariables = CSSProperties & Record<`--${string}`, string | number>;
+
+type BorderGlowProps = Omit<HTMLAttributes<HTMLDivElement>, "style"> & {
+    children: ReactNode;
+    className?: string;
+    edgeSensitivity?: number;
+    glowColor?: string;
+    backgroundColor?: string;
+    borderRadius?: number;
+    glowRadius?: number;
+    glowIntensity?: number;
+    coneSpread?: number;
+    animated?: boolean;
+    colors?: string[];
+    fillOpacity?: number;
+};
+
+function parseHSL(hslStr: string) {
     const match = hslStr.match(/([\d.]+)\s*([\d.]+)%?\s*([\d.]+)%?/);
     if (!match) return { h: 40, s: 80, l: 80 };
     return {
@@ -11,12 +34,15 @@ function parseHSL(hslStr) {
     };
 }
 
-function buildGlowVars(glowColor, intensity) {
+function buildGlowVars(
+    glowColor: string,
+    intensity: number
+): Record<`--${string}`, string> {
     const { h, s, l } = parseHSL(glowColor);
     const base = `${h}deg ${s}% ${l}%`;
     const opacities = [100, 60, 50, 40, 30, 20, 10];
     const keys = ["", "-60", "-50", "-40", "-30", "-20", "-10"];
-    const vars = {};
+    const vars: Record<`--${string}`, string> = {};
     for (let i = 0; i < opacities.length; i++) {
         vars[`--glow-color${keys[i]}`] =
             `hsl(${base} / ${Math.min(opacities[i] * intensity, 100)}%)`;
@@ -32,7 +58,7 @@ const GRADIENT_POSITIONS = [
     "86% 85%",
     "82% 18%",
     "51% 4%"
-];
+] as const;
 const GRADIENT_KEYS = [
     "--gradient-one",
     "--gradient-two",
@@ -41,11 +67,13 @@ const GRADIENT_KEYS = [
     "--gradient-five",
     "--gradient-six",
     "--gradient-seven"
-];
+] as const;
 const COLOR_MAP = [0, 1, 2, 0, 1, 2, 1];
 
-function buildGradientVars(colors) {
-    const vars = {};
+function buildGradientVars(
+    colors: string[]
+): Record<`--${string}`, string> {
+    const vars: Record<`--${string}`, string> = {};
     for (let i = 0; i < 7; i++) {
         const c = colors[Math.min(COLOR_MAP[i], colors.length - 1)];
         vars[GRADIENT_KEYS[i]] =
@@ -55,10 +83,10 @@ function buildGradientVars(colors) {
     return vars;
 }
 
-function easeOutCubic(x) {
+function easeOutCubic(x: number) {
     return 1 - Math.pow(1 - x, 3);
 }
-function easeInCubic(x) {
+function easeInCubic(x: number) {
     return x * x * x;
 }
 
@@ -70,6 +98,14 @@ function animateValue({
     ease = easeOutCubic,
     onUpdate,
     onEnd
+}: {
+    start?: number;
+    end?: number;
+    duration?: number;
+    delay?: number;
+    ease?: (x: number) => number;
+    onUpdate: (value: number) => void;
+    onEnd?: () => void;
 }) {
     const t0 = performance.now() + delay;
     function tick() {
@@ -95,17 +131,17 @@ const BorderGlow = ({
     animated = false,
     colors = ["#c084fc", "#f472b6", "#38bdf8"],
     fillOpacity = 0.5
-}) => {
-    const cardRef = useRef(null);
+}: BorderGlowProps) => {
+    const cardRef = useRef<HTMLDivElement>(null);
     const [isVisible, setIsVisible] = useState(false);
 
-    const getCenterOfElement = useCallback((el) => {
+    const getCenterOfElement = useCallback((el: HTMLElement) => {
         const { width, height } = el.getBoundingClientRect();
         return [width / 2, height / 2];
     }, []);
 
     const getEdgeProximity = useCallback(
-        (el, x, y) => {
+        (el: HTMLElement, x: number, y: number) => {
             const [cx, cy] = getCenterOfElement(el);
             const dx = x - cx;
             const dy = y - cy;
@@ -119,7 +155,7 @@ const BorderGlow = ({
     );
 
     const getCursorAngle = useCallback(
-        (el, x, y) => {
+        (el: HTMLElement, x: number, y: number) => {
             const [cx, cy] = getCenterOfElement(el);
             const dx = x - cx;
             const dy = y - cy;
@@ -133,7 +169,7 @@ const BorderGlow = ({
     );
 
     const handlePointerMove = useCallback(
-        (e) => {
+        (e: ReactPointerEvent<HTMLDivElement>) => {
             const card = cardRef.current;
             if (!card) return;
 
@@ -182,7 +218,8 @@ const BorderGlow = ({
 
         animateValue({
             duration: 500,
-            onUpdate: (v) => card.style.setProperty("--edge-proximity", v)
+            onUpdate: (v) =>
+                card.style.setProperty("--edge-proximity", String(v))
         });
         animateValue({
             ease: easeInCubic,
@@ -214,7 +251,8 @@ const BorderGlow = ({
             duration: 1500,
             start: 100,
             end: 0,
-            onUpdate: (v) => card.style.setProperty("--edge-proximity", v),
+            onUpdate: (v) =>
+                card.style.setProperty("--edge-proximity", String(v)),
             onEnd: () => card.classList.remove("sweep-active")
         });
     }, [animated, isVisible]);
@@ -226,7 +264,8 @@ const BorderGlow = ({
             ref={cardRef}
             onPointerMove={handlePointerMove}
             className={`border-glow-card ${className}`}
-            style={{
+            style={
+                {
                 "--card-bg": backgroundColor,
                 "--edge-sensitivity": edgeSensitivity,
                 "--border-radius": `${borderRadius}px`,
@@ -235,7 +274,8 @@ const BorderGlow = ({
                 "--fill-opacity": fillOpacity,
                 ...glowVars,
                 ...buildGradientVars(colors)
-            }}
+                } as CSSVariables
+            }
         >
             <span className="edge-light" />
             <div className="border-glow-inner">{children}</div>

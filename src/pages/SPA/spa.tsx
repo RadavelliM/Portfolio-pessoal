@@ -26,7 +26,7 @@ export default function SPA() {
 
     return (
         <main className="container">
-            <Navbar />
+            <Navbar isNotFound={false} />
             <Suspense fallback={<div>Carregando...</div>}>
                 <HeroSection />
             </Suspense>

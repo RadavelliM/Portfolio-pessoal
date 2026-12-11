@@ -6,11 +6,11 @@ import "./navbar.css";
 import Actions from "../../ui/actions/actions";
 import NavMenu from "../menu/menu";
 
-export default function Navbar({
-    isNotFound = false
-}: {
-    isNotFound?: boolean;
-}) {
+interface NavbarProps {
+    isNotFound: boolean;
+}
+
+export default function Navbar({ isNotFound = false }: NavbarProps) {
     const isCollapsed = useMediaQuery({ query: "(max-width: 1080px)" });
 
     return (

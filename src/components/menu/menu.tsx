@@ -7,7 +7,6 @@ import { LuMenu, LuX } from "react-icons/lu";
 import styles from "./menu.module.css";
 
 const navItems = [
-    { label: "Início", href: "#home" },
     { label: "Sobre", href: "#about" },
     { label: "Skills", href: "#techStack" },
     { label: "Projetos", href: "#projects" },
@@ -16,11 +15,11 @@ const navItems = [
     { label: "Contato", href: "#contact" }
 ];
 
-export default function NavMenu({
-    isNotFound = false
-}: {
-    isNotFound?: boolean;
-}) {
+interface NavbarProps {
+    isNotFound: boolean;
+}
+
+export default function NavMenu({ isNotFound = false }: NavbarProps) {
     const [open, setOpen] = useState(false);
 
     return (

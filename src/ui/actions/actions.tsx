@@ -13,6 +13,15 @@ const navItems = [
     { label: "Contato", href: "#contact" }
 ];
 
+const navbarItems = [
+    { label: "Sobre", href: "#about" },
+    { label: "Skills", href: "#techStack" },
+    { label: "Projetos", href: "#projects" },
+    { label: "Formação", href: "#education" },
+    { label: "Soft Skills", href: "#softSkills" },
+    { label: "Contato", href: "#contact" }
+];
+
 export default function Actions({
     isNav = false,
     isNotFound = false
@@ -20,6 +29,8 @@ export default function Actions({
     isNav?: boolean;
     isNotFound?: boolean;
 }) {
+    const iteration = isNav ? navbarItems : navItems;
+
     return isNotFound ? (
         <Div isNav={isNav}>
             {" "}
@@ -29,7 +40,7 @@ export default function Actions({
         </Div>
     ) : (
         <Div isNav={isNav} className="navActions">
-            {navItems.map((itens) => (
+            {iteration.map((itens) => (
                 <a key={itens.href} href={itens.href}>
                     {itens.label}{" "}
                 </a>

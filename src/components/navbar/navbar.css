@@ -17,9 +17,9 @@ nav {
 
     border: 2px solid var(--letterColorMain);
     border-radius: 40px;
-    transition: 600ms;
+    transition: 500ms;
 
-    z-index: 9;
+    z-index: 8;
 }
 
 .navMainActions {

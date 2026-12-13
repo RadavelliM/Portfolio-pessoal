@@ -1,6 +1,7 @@
 import restauranteFlask from "../../assets/restaurante_flask.png";
 import gerenciamentoClientes from "../../assets/gerenciamentoClientes.png";
 import apiRest from "../../assets/api_rest.png";
+import sorteioDizimistas from "../../assets/sorteio_dizimistas.png";
 
 type Project = {
     nome: string;
@@ -28,6 +29,26 @@ const projectsIteration: Project[] = [
             "GCP",
             "Docker",
             "NGINX"
+        ]
+    },
+    {
+        nome: "Sorteio de Dizimistas",
+        img: sorteioDizimistas,
+        texto: `
+                App Desktop construído com Electron e TypeScript, usando Express em Node.js,
+                templates EJS e banco de dados relacional para sorteio de dizimistas de uma comunidade
+                religiosa, resolvendo um problema real de uma comunidade, comportando atualmente centenas de
+                participantes no sistema
+        `,
+        link: "https://github.com/RadavelliM/sorteio-dizimistas",
+        stack: [
+            "TypeScript",
+            "Node.js",
+            "Express",
+            "Electron",
+            "SQL",
+            "EJS",
+            "CSS"
         ]
     },
     {

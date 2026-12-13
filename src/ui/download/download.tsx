@@ -25,7 +25,7 @@ export default function DownloadButton({ isAbout }: { isAbout: boolean }) {
             <a
                 className={config.buttonClass}
                 href="/Curriculo.pdf"
-                download="CurriculoHenriqueRadavelli.pdf"
+                download="CurriculoHenriqueRadavelliMachado.pdf"
             >
                 <FiDownload className="icon" />
                 Baixar Currículo

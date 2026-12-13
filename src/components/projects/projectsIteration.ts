@@ -38,14 +38,15 @@ const projectsIteration: Project[] = [
                 App Desktop construído com Electron e TypeScript, usando Express em Node.js,
                 templates EJS e banco de dados relacional para sorteio de dizimistas de uma comunidade
                 religiosa, resolvendo um problema real de uma comunidade, comportando atualmente centenas de
-                participantes no sistema
+                participantes no sistema. Testes escritos em Jest
         `,
         link: "https://github.com/RadavelliM/sorteio-dizimistas",
         stack: [
             "TypeScript",
+            "Electron",
+            "Jest",
             "Node.js",
             "Express",
-            "Electron",
             "SQL",
             "EJS",
             "CSS"

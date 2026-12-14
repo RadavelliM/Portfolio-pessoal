@@ -13,15 +13,16 @@ export default function MainContent() {
                 mouseRepulsion
                 mouseInteraction
                 density={0.5}
-                glowIntensity={0.3}
+                glowIntensity={0.5}
                 saturation={0}
                 hueShift={40}
                 twinkleIntensity={0.3}
                 rotationSpeed={0.1}
                 repulsionStrength={2}
                 autoCenterRepulsion={0}
-                starSpeed={0.5}
+                starSpeed={1}
                 speed={1}
+                direction="backward"
             />
 
             <div className="mainText">

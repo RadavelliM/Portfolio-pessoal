@@ -18,7 +18,7 @@ export default function MainContent() {
                 hueShift={40}
                 twinkleIntensity={0.3}
                 rotationSpeed={0.1}
-                repulsionStrength={2}
+                repulsionStrength={1}
                 autoCenterRepulsion={0}
                 starSpeed={1}
                 speed={1}

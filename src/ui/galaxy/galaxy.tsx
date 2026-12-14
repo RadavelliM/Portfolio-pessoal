@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type HTMLAttributes } from "react";
-import "./Galaxy.css";
+import "./galaxy.css";
 
 export type GalaxyDirection = "forward" | "backward";
 

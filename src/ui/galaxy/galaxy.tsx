@@ -5,7 +5,7 @@ import type { Renderer as OglRenderer } from "ogl";
 import "./galaxy.css";
 
 const MAX_COLORS = 4;
-const INTRO_SECONDS = 2.2;
+const INTRO_SECONDS = 8;
 
 const vertexShader = `
 attribute vec2 position;

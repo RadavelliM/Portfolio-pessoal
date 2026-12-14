@@ -23,6 +23,7 @@ export default function MainContent() {
                 starSpeed={1}
                 speed={1}
                 direction="backward"
+                starColors={["#8800fa"]}
             />
 
             <div className="mainText">

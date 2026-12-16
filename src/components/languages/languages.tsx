@@ -1,5 +1,3 @@
-import React from "react";
-
 import { FaBookOpen } from "react-icons/fa";
 import { AiOutlineGlobal } from "react-icons/ai";
 

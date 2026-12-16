@@ -1,5 +1,3 @@
-import React from "react";
-
 import "./footer.css";
 import Icons from "../../ui/icons/icons";
 import Actions from "../../ui/actions/actions";

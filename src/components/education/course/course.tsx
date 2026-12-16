@@ -1,5 +1,3 @@
-import React from "react";
-
 import { motion } from "framer-motion";
 
 import { FaBook, FaBookOpen, FaCertificate } from "react-icons/fa";
@@ -9,7 +7,7 @@ import styles from "./course.module.css";
 
 import type { CourseInfo } from "../../../types/types";
 
-const coursesInfo: CourseInfo = [
+const coursesInfo: CourseInfo[] = [
     {
         name: "JavaScript, React & TypeScript",
         platform: "Udemy",

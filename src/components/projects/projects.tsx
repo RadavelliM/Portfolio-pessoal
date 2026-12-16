@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
 import projectsIteration from "./projectsIteration";
 import styles from "./projects.module.css";

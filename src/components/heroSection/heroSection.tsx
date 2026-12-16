@@ -1,6 +1,5 @@
 import "./heroSection.css";
 
-//  componentes da nav
 import MainContent from "./content/mainContent";
 import Icons from "../../ui/icons/icons";
 import DownloadButton from "../../ui/download/download";

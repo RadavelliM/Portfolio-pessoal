@@ -1,5 +1,3 @@
-import React from "react";
-
 import { motion } from "framer-motion";
 
 import { FaGraduationCap, FaUniversity } from "react-icons/fa";
@@ -9,7 +7,7 @@ import styles from "./graduation.module.css";
 
 import type { GraduationProps } from "../../../types/types";
 
-const graduationInfos: GraduationProps = [
+const graduationInfos: GraduationProps[] = [
     {
         img: <FaGraduationCap className={styles.graduationIcon} />,
         title: "Título: ",

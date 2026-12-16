@@ -6,7 +6,9 @@ import { FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
 import { AiFillGithub, AiFillLinkedin, AiFillMail } from "react-icons/ai";
 import "./icons.css";
 
-const socialData = [
+import type { Icons } from "../../types/types";
+
+const socialData: Icons[] = [
     {
         title: "GitHub",
         link: "https://github.com/RadavelliM",
@@ -27,18 +29,14 @@ const socialData = [
     }
 ];
 
-export default function Icons({
-    isFooter = false
-}: {
-    isFooter?: boolean;
-}) {
+export default function Icons({ isFooter = false }: { isFooter?: boolean }) {
     const containerClass = isFooter ? "iconsFooter" : "icons";
 
     return isFooter ? (
         <div className={containerClass}>
-            {socialData.map((social) => (
+            {socialData.map((social: Icons, index: number) => (
                 <a
-                    key={social.title}
+                    key={index}
                     title={social.title}
                     target="_blank"
                     rel="noreferrer"
@@ -55,9 +53,9 @@ export default function Icons({
             transition={{ delay: 0.5, duration: 2 }}
             className={containerClass}
         >
-            {socialData.map((social) => (
+            {socialData.map((social: Icons, index: number) => (
                 <a
-                    key={social.title}
+                    key={index}
                     title={social.title}
                     target="_blank"
                     rel="noreferrer"

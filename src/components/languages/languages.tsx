@@ -7,7 +7,9 @@ import { motion } from "framer-motion";
 
 import styles from "./languages.module.css";
 
-const languages = [
+import type { IndexProps } from "../../types/types";
+
+const languages: IndexProps[] = [
     { language: "Português", level: "Nativo" },
     { language: "Inglês", level: "Fluente" },
     { language: "Francês", level: "Intermediário" }

@@ -3,7 +3,9 @@ import { Link } from "react-router-dom";
 
 import Div from "./styledActions";
 
-const navItems = [
+import type { IndexProps } from "../../types/types";
+
+const navItems: IndexProps[] = [
     { label: "Início", href: "#home" },
     { label: "Sobre", href: "#about" },
     { label: "Skills", href: "#techStack" },
@@ -13,7 +15,7 @@ const navItems = [
     { label: "Contato", href: "#contact" }
 ];
 
-const navbarItems = [
+const navbarItems: IndexProps[] = [
     { label: "Sobre", href: "#about" },
     { label: "Skills", href: "#techStack" },
     { label: "Projetos", href: "#projects" },
@@ -40,8 +42,8 @@ export default function Actions({
         </Div>
     ) : (
         <Div isNav={isNav} className="navActions">
-            {iteration.map((itens) => (
-                <a key={itens.href} href={itens.href}>
+            {iteration.map((itens: IndexProps, index: number) => (
+                <a key={index} href={itens.href}>
                     {itens.label}{" "}
                 </a>
             ))}

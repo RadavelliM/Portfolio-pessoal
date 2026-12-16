@@ -7,7 +7,9 @@ import { AiFillCalendar } from "react-icons/ai";
 
 import styles from "./graduation.module.css";
 
-const graduationInfos = [
+import type { GraduationProps } from "../../../types/types";
+
+const graduationInfos: GraduationProps = [
     {
         img: <FaGraduationCap className={styles.graduationIcon} />,
         title: "Título: ",
@@ -58,7 +60,7 @@ export default function Graduation() {
                 whileInView={{ translateY: "0%", opacity: 1 }}
                 transition={{ delay: 0.5, duration: 2 }}
             >
-                {graduationInfos.map((info, index) => (
+                {graduationInfos.map((info: GraduationProps, index: number) => (
                     <p key={index}>
                         <span>{info.img}</span>
                         <span className="titleinfo">{info.title}</span>

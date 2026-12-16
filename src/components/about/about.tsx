@@ -5,7 +5,7 @@ import DownloadButton from "../../ui/download/download";
 
 import styles from "./about.module.css";
 
-const textsAboutMe = [
+const textsAboutMe: string[] = [
     "Atuo como desenvolvedor Full Stack em formação, cursando Engenharia de Software e aprofundando meus conhecimentos na construção de aplicações web modernas e bem estruturadas.",
     "Tenho interesse especial em design de sistemas, desenvolvimento de APIs e organização de código orientada à clareza e manutenção.",
     "Valorizo padrões que promovem legibilidade, modularidade e escalabilidade, buscando sempre escrever soluções que sejam eficientes hoje e sustentáveis no futuro.",

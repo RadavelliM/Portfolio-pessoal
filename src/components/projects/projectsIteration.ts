@@ -3,13 +3,7 @@ import gerenciamentoClientes from "../../assets/gerenciamentoClientes.png";
 import apiRest from "../../assets/api_rest.png";
 import sorteioDizimistas from "../../assets/sorteio_dizimistas.png";
 
-type Project = {
-    nome: string;
-    img: string;
-    texto: string;
-    link: string;
-    stack: string[];
-};
+import type { Project } from "../../types/types";
 
 const projectsIteration: Project[] = [
     {

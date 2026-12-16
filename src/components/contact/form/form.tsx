@@ -8,12 +8,7 @@ import "react-toastify/dist/ReactToastify.css";
 
 import styles from "./form.module.css";
 
-type FormFieldProps = {
-    type: "text" | "email" | "textarea";
-    name: string;
-    id: string;
-    label: string;
-};
+import type { FormFieldProps } from "../../../types/types";
 
 const formFields: FormFieldProps[] = [
     { type: "text", name: "name", id: "name", label: "Nome" },
@@ -55,7 +50,9 @@ const encode = (data: Record<string, FormDataEntryValue | null>) => {
     return Object.entries(data)
         .map(
             ([key, value]) =>
-                encodeURIComponent(key) + "=" + encodeURIComponent(String(value))
+                encodeURIComponent(key) +
+                "=" +
+                encodeURIComponent(String(value))
         )
         .join("&");
 };
@@ -103,7 +100,7 @@ export default function Form() {
             >
                 <input type="hidden" name="form-name" value="contato" />
 
-                {formFields.map((field, index) => (
+                {formFields.map((field: FormFieldProps, index: number) => (
                     <FormField
                         key={index}
                         type={field.type}

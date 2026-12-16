@@ -17,6 +17,7 @@ export default function NotFoundContent() {
                 autoCenterRepulsion={0}
                 starSpeed={0.5}
                 speed={1}
+                starColors={["#8800fa"]}
             />
             <div className={styles.notFoundMsg}>
                 <div className={styles.starterMsg}>

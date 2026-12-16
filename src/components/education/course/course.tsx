@@ -7,7 +7,9 @@ import { LuComputer } from "react-icons/lu";
 
 import styles from "./course.module.css";
 
-const coursesInfo = [
+import type { CourseInfo } from "../../../types/types";
+
+const coursesInfo: CourseInfo = [
     {
         name: "JavaScript, React & TypeScript",
         platform: "Udemy",
@@ -24,15 +26,6 @@ const coursesInfo = [
         link: "https://udemy-certificate.s3.amazonaws.com/image/UC-40bb2c83-ea7d-4302-b028-8aa38efbec26.jpg"
     }
 ];
-
-type CourseInfo = {
-    name: string;
-    platform: string;
-    description: string;
-    situation?: string;
-    link?: string;
-    certificate?: string;
-};
 
 function CoursesCard({
     name,
@@ -109,7 +102,7 @@ export default function Courses() {
             </motion.h1>
 
             <div className={styles.courses}>
-                {coursesInfo.map((info, index) => (
+                {coursesInfo.map((info: CourseInfo, index: number) => (
                     <motion.div key={index}>
                         <CoursesCard
                             key={index}

@@ -6,7 +6,9 @@ import { Dialog, Transition } from "@headlessui/react";
 import { LuMenu, LuX } from "react-icons/lu";
 import styles from "./menu.module.css";
 
-const navItems = [
+import type { IndexProps, NavbarProps } from "../../types/types";
+
+const navItems: IndexProps[] = [
     { label: "Sobre", href: "#about" },
     { label: "Skills", href: "#techStack" },
     { label: "Projetos", href: "#projects" },
@@ -14,10 +16,6 @@ const navItems = [
     { label: "Soft Skills", href: "#softSkills" },
     { label: "Contato", href: "#contact" }
 ];
-
-interface NavbarProps {
-    isNotFound: boolean;
-}
 
 export default function NavMenu({ isNotFound = false }: NavbarProps) {
     const [open, setOpen] = useState(false);
@@ -65,15 +63,17 @@ export default function NavMenu({ isNotFound = false }: NavbarProps) {
                                         Página inicial
                                     </Link>
                                 ) : (
-                                    navItems.map((info, index) => (
-                                        <a
-                                            key={index}
-                                            href={info.href}
-                                            onClick={() => setOpen(false)}
-                                        >
-                                            {info.label}
-                                        </a>
-                                    ))
+                                    navItems.map(
+                                        (info: IndexProps, index: number) => (
+                                            <a
+                                                key={index}
+                                                href={info.href}
+                                                onClick={() => setOpen(false)}
+                                            >
+                                                {info.label}
+                                            </a>
+                                        )
+                                    )
                                 )}
                             </div>
                         </Dialog.Panel>

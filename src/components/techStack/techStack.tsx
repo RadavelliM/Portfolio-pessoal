@@ -5,14 +5,15 @@ import { ReactTyped } from "react-typed";
 
 import { LuCode, LuComputer, LuSettings } from "react-icons/lu";
 import { FaServer, FaDatabase, FaTools } from "react-icons/fa";
-import type { IconType } from "react-icons";
 import BorderGlow from "../../ui/borderGlow/hoverComponent";
+
+import type { Tech } from "../../types/types";
 
 import "./techStack.css";
 
 const techSections: {
     title: string;
-    items: { title: string; icon: IconType; techs: string[] }[];
+    items: Tech[];
 }[] = [
     {
         title: "Desenvolvimento de Aplicações",
@@ -56,15 +57,7 @@ const techSections: {
     }
 ];
 
-function TechCard({
-    title,
-    icon: Icon,
-    techs
-}: {
-    title: string;
-    icon: IconType;
-    techs: string[];
-}) {
+function TechCard({ title, icon: Icon, techs }: Tech) {
     return (
         <div className="skilltech">
             <div className="techHeader">
@@ -72,7 +65,7 @@ function TechCard({
                 <h3>{title}</h3>
             </div>
 
-            {techs.map((tech, index) => (
+            {techs.map((tech, index: number) => (
                 <p key={index}>{tech}</p>
             ))}
         </div>
@@ -118,7 +111,7 @@ export default function TechStack() {
             </div>
 
             <div className="stack">
-                {techSections.map((section, sectionIndex) => (
+                {techSections.map((section, sectionIndex: number) => (
                     <React.Fragment key={sectionIndex}>
                         <div className="sectionMessage">
                             <motion.h2
@@ -131,7 +124,7 @@ export default function TechStack() {
                             </motion.h2>
                         </div>
 
-                        {section.items.map((item, index) => (
+                        {section.items.map((item, index: number) => (
                             <motion.div
                                 className="glowingCardTechStack"
                                 initial={{ opacity: 0, y: 40 }}

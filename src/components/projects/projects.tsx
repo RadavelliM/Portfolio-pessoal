@@ -7,13 +7,7 @@ import { motion } from "framer-motion";
 
 import { FiArrowLeft, FiArrowRight, FiGithub } from "react-icons/fi";
 
-type Project = {
-    nome: string;
-    img: string;
-    link: string;
-    texto: string;
-    stack: string[];
-};
+import type { Project } from "../../types/types";
 
 function ProjectsCard({ nome, img, link, texto, stack }: Project) {
     return (
@@ -47,7 +41,7 @@ function ProjectsCard({ nome, img, link, texto, stack }: Project) {
             </div>
 
             <div className={styles.projectStack}>
-                {stack.map((info, index) => (
+                {stack.map((info, index: number) => (
                     <div className={styles.stackItem} key={index}>
                         {info}
                     </div>

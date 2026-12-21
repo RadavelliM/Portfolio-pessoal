@@ -51,8 +51,17 @@ nav {
 nav:hover {
     border: 2px solid transparent;
     background:
-        linear-gradient(var(--navbarBG)) padding-box,
-        linear-gradient(90deg, #bd22ff 0%, #090979 35%, #7b00ff 100%);
+        linear-gradient(#00030f) padding-box,
+        conic-gradient(
+                from var(--degree),
+                rgb(255, 0, 234),
+                rgb(7, 7, 170),
+                rgb(149, 0, 255),
+                rgb(255, 0, 234)
+            )
+            border-box;
+
+    animation: spinBorder 2s linear infinite;
 }
 
 nav .brand {

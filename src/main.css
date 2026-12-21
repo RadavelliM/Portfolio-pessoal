@@ -48,3 +48,15 @@ ul {
     font-size: 22px;
     flex-shrink: 0;
 }
+
+@property --degree {
+    syntax: "<angle>";
+    inherits: true;
+    initial-value: 180deg;
+}
+
+@keyframes spinBorder {
+    to {
+        --degree: 360deg;
+    }
+}

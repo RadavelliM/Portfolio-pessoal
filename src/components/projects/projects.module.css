@@ -2,6 +2,18 @@
     font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
 }
 
+@property --degree {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+@keyframes spinBorder {
+    to {
+        --degree: 360deg;
+    }
+}
+
 .projectName,
 .projetcInit {
     color: white;
@@ -136,14 +148,17 @@
     transform: translateY(-5px);
     border: 2px solid transparent;
     background:
-        linear-gradient(var(--graduationBG), var(--iconBG)) padding-box,
-        linear-gradient(
-                90deg,
-                rgb(189, 34, 255) 0%,
-                rgba(9, 9, 121, 1) 35%,
-                rgb(123, 0, 255) 100%
+        linear-gradient(#00030f) padding-box,
+        conic-gradient(
+                from var(--degree),
+                rgb(255, 0, 234),
+                rgb(7, 7, 170),
+                rgb(149, 0, 255),
+                rgb(255, 0, 234)
             )
             border-box;
+
+    animation: spinBorder 1s linear infinite;
     color: var(--letterColorAction);
 }
 

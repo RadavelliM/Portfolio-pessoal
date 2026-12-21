@@ -4,6 +4,18 @@
     --angle: 245deg;
 }
 
+@property --degree {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+@keyframes spinBorder {
+    to {
+        --degree: 360deg;
+    }
+}
+
 form {
     display: grid;
     place-self: center;
@@ -138,12 +150,16 @@ input:-webkit-autofill:active {
     border: 3px solid transparent;
     background:
         linear-gradient(#00030f) padding-box,
-        linear-gradient(
-            var(--angle),
-            rgb(189, 34, 255) 0%,
-            rgba(9, 9, 121, 1) 35%,
-            rgb(123, 0, 255) 100%
-        );
+        conic-gradient(
+                from var(--degree),
+                rgb(255, 0, 234),
+                rgb(7, 7, 170),
+                rgb(149, 0, 255),
+                rgb(255, 0, 234)
+            )
+            border-box;
+
+    animation: spinBorder 1s linear infinite;
 }
 
 #formSubmit:hover .formIcon {

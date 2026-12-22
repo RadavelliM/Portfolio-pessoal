@@ -40,12 +40,13 @@ h2 {
 }
 
 .language p .iconSpan {
-    color: var(--letterColorAction);
+    color: var(--letterColorMain);
     background-color: var(--iconBG);
     padding: 5px;
     border-radius: 7px;
     font-size: 22px;
     flex-shrink: 0;
+    transition: 500ms;
 }
 
 .language p .spanP {
@@ -131,6 +132,10 @@ h2 {
         rgba(9, 9, 121, 1) 35%,
         rgb(123, 0, 255) 100%
     );
+}
+
+.language:hover .iconSpan {
+    color: var(--letterColorAction);
 }
 
 .language:hover {

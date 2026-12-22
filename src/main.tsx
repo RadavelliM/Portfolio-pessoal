@@ -4,7 +4,7 @@ import "./main.css";
 import App from "./App";
 
 console.log(
-    "%cAplicação desenvolvida com React + Vite!",
+    "%cAplicação desenvolvida com React + TypeScript + Vite + Webgl + CSS",
     "font-size: 40px; color: #a700e3; text-align: center;"
 );
 

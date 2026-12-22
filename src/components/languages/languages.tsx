@@ -22,6 +22,7 @@ function LanguageCard({
 }) {
     return (
         <motion.div
+            id="languages"
             className={styles.language}
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}

@@ -14,10 +14,11 @@ export default function Footer() {
             <Actions isNav={false} />
 
             <div className="msg">
-                <h3 className="">Desenvolvido com React, Vite, GSAP, WebGL</h3>
-                <h3 className="rights">
-                    Henrique Radavelli Machado - {currentYear()}
+                <h3 className="">
+                    Desenvolvido com React + TypeScript + Vite + Webgl + CSS
                 </h3>
+                <h3 className="rights">Henrique Radavelli Machado</h3>
+                <p>{currentYear()}</p>
                 <h3 className="rights">© Todos os direitos reservados</h3>
                 <img className="logo" src={logo} loading="lazy" alt="" />
             </div>

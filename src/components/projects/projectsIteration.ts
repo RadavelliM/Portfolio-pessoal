@@ -7,25 +7,6 @@ import type { Project } from "../../types/types";
 
 const projectsIteration: Project[] = [
     {
-        nome: "API REST - Universidade",
-        img: apiRest,
-        texto: `
-                Backend de uma universidade desenvolvida em API REST com MySQL,
-                e Node.js com Express, usando a ORM Sequelize para abstração de dados e migrations.
-                Deploy feito no Google Cloud Platform (GCP), utilizando imagem Docker e NGINX para proxy reversa.
-        `,
-        link: "https://github.com/RadavelliM/api-rest-college",
-        stack: [
-            "Node.js",
-            "Express",
-            "MySQL",
-            "Sequelize ORM",
-            "GCP",
-            "Docker",
-            "NGINX"
-        ]
-    },
-    {
         nome: "Sorteio de Dizimistas",
         img: sorteioDizimistas,
         texto: `
@@ -44,6 +25,25 @@ const projectsIteration: Project[] = [
             "SQL",
             "EJS",
             "CSS"
+        ]
+    },
+    {
+        nome: "API REST - Universidade",
+        img: apiRest,
+        texto: `
+                Backend de uma universidade desenvolvida em API REST com MySQL,
+                e Node.js com Express, usando a ORM Sequelize para abstração de dados e migrations.
+                Deploy feito no Google Cloud Platform (GCP), utilizando imagem Docker e NGINX para proxy reversa.
+        `,
+        link: "https://github.com/RadavelliM/api-rest-college",
+        stack: [
+            "Node.js",
+            "Express",
+            "MySQL",
+            "Sequelize ORM",
+            "GCP",
+            "Docker",
+            "NGINX"
         ]
     },
     {

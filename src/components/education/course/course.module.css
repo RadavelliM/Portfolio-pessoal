@@ -97,6 +97,9 @@
         rgb(123, 0, 255) 100%
     );
 }
+.courseBox:hover .graduationIcon {
+    color: var(--letterColorAction);
+}
 
 .courseBox:hover {
     transform: translateY(-10px);
@@ -109,4 +112,5 @@
     border-radius: 7px;
     font-size: 22px;
     flex-shrink: 0;
+    transition: 500ms;
 }

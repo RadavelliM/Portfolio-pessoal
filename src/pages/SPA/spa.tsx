@@ -30,28 +30,28 @@ export default function SPA() {
             <Suspense fallback={<div>Carregando...</div>}>
                 <HeroSection />
             </Suspense>
-            <DivisorSpace space="200px" />
+            <DivisorSpace space="100px" />
             <About />
-            <DivisorSpace space="400px" />
+            <DivisorSpace space="100px" />
             <TechStack />
             <DivisorSpace space="100px" />
             <Projects />
-            <DivisorSpace space="200px" />
+            <DivisorSpace space="100px" />
             <Education />
-            <DivisorSpace space="200px" />
+            <DivisorSpace space="100px" />
 
             <Suspense fallback={<Loader />}>
                 <SoftSkills />
             </Suspense>
-            <DivisorSpace space="300px" />
+            <DivisorSpace space="100px" />
             <Suspense fallback={<Loader />}>
                 <Languages />
             </Suspense>
-            <DivisorSpace space="200px" />
+            <DivisorSpace space="100px" />
             <Suspense fallback={<Loader />}>
                 <Contact />
             </Suspense>
-            <DivisorSpace space="200px" />
+            <DivisorSpace space="100px" />
             <Suspense fallback={<Loader />}>
                 <Footer />
             </Suspense>

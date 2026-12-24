@@ -69,14 +69,17 @@
 .cardContainer:hover {
     border: 3px solid transparent;
     background:
-        linear-gradient(var(--graduationBG), var(--graduationBG)) padding-box,
-        linear-gradient(
-                90deg,
-                rgb(189, 34, 255) 0%,
-                rgba(9, 9, 121, 1) 35%,
-                rgb(123, 0, 255) 100%
+        linear-gradient(#00030f) padding-box,
+        conic-gradient(
+                from var(--degree),
+                rgb(255, 0, 234),
+                rgb(7, 7, 170),
+                rgb(149, 0, 255),
+                rgb(255, 0, 234)
             )
             border-box;
+
+    animation: spinBorder 1s linear 1;
 }
 
 .projectImg {
@@ -171,6 +174,7 @@
 }
 
 .stackItem {
+    border: 2px solid var(--iconBG);
     background-color: var(--iconBG);
     color: var(--letterColorAction);
     padding: 6px 10px;
@@ -181,6 +185,7 @@
 
 .stackItem:hover {
     transform: translateY(-5px);
+    border: 2px solid var(--letterColorAction);
 }
 
 @media (min-width: 768px) {

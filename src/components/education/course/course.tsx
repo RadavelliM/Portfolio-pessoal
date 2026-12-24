@@ -40,7 +40,7 @@ function CoursesCard({
             className={styles.courseBox}
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
-            transition={{ duration: 2, delay: 1 }}
+            transition={{ duration: 1, delay: 0.5 }}
         >
             <p>
                 <span className={styles.first}>
@@ -93,7 +93,7 @@ export default function Courses() {
             <motion.h1
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
-                transition={{ delay: 0.5, duration: 2 }}
+                transition={{ delay: 0.5, duration: 1 }}
             >
                 {" "}
                 Cursos Complementares

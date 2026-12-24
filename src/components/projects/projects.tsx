@@ -83,7 +83,7 @@ export default function Projects() {
                 className={styles.projectsArrowChangeSection}
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
-                transition={{ duration: 2, delay: 1 }}
+                transition={{ duration: 1 }}
             >
                 <FiArrowLeft
                     className={styles.projectsArrow}

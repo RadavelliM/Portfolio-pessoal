@@ -26,7 +26,7 @@ function LanguageCard({
             className={styles.language}
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
-            transition={{ duration: 2, delay: 1 }}
+            transition={{ duration: 1, delay: 0.5 }}
         >
             <p className={styles.firstP}>
                 {" "}

@@ -11,7 +11,7 @@ export default function Contact() {
                 className={styles.contactTitle}
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
-                transition={{ delay: 0.5, duration: 3 }}
+                transition={{ delay: 0.5, duration: 1 }}
             >
                 Contato
             </motion.h1>
@@ -20,7 +20,7 @@ export default function Contact() {
                 className={styles.contactInfo}
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
-                transition={{ delay: 1, duration: 3.5 }}
+                transition={{ delay: 1, duration: 1.5 }}
             >
                 Preencha as informações abaixo e entre em contato comigo:
             </motion.h3>

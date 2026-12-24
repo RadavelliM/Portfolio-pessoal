@@ -13,7 +13,7 @@ export default function DownloadButton({ isAbout }: { isAbout: boolean }) {
         animate: isAbout ? { opacity: 1, left: "50%" } : { opacity: 1 },
         transition: isAbout
             ? { delay: 0.5, duration: 2 }
-            : { delay: 1.5, duration: 3 }
+            : { delay: 1, duration: 1 }
     };
 
     return (

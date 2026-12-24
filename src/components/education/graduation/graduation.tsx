@@ -47,7 +47,7 @@ export default function Graduation() {
             <motion.h1
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
-                transition={{ delay: 1.5, duration: 2 }}
+                transition={{ delay: 0.5, duration: 1 }}
             >
                 Graduação
             </motion.h1>
@@ -56,7 +56,7 @@ export default function Graduation() {
                 className={styles.graduationInfo}
                 initial={{ translateY: "25%", opacity: 0 }}
                 whileInView={{ translateY: "0%", opacity: 1 }}
-                transition={{ delay: 0.5, duration: 2 }}
+                transition={{ delay: 0.5, duration: 1 }}
             >
                 {graduationInfos.map((info: GraduationProps, index: number) => (
                     <p key={index}>

@@ -17,7 +17,7 @@ function TextsCard({ text }: { text: string }) {
         <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
-            transition={{ duration: 2, delay: 1 }}
+            transition={{ duration: 1, delay: 0.5 }}
             className={styles.info}
         >
             <h4>{text}</h4>
@@ -47,7 +47,7 @@ export default function About() {
             <motion.address
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
-                transition={{ duration: 2, delay: 1 }}
+                transition={{ duration: 2, delay: 0.5 }}
             >
                 <p>
                     <LuMapPin /> Joinville, SC - Brasil
